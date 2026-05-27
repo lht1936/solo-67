@@ -38,6 +38,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A1000020000000000000A000020 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				A1000010000000000000A000010 /* PanicAnalyzer */,
+				A1000014000000000000A000014 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
 		A1000010000000000000A000010 /* PanicAnalyzer */ = {
 			isa = PBXGroup;
 			children = (
@@ -127,7 +135,7 @@
 				en,
 				Base,
 			);
-			mainGroup = A1000014000000000000A000014;
+			mainGroup = A1000020000000000000A000020;
 			productRefGroup = A1000014000000000000A000014 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
