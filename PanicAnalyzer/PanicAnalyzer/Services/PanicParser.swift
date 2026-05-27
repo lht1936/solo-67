@@ -201,10 +201,14 @@ class PanicParser {
     }
     
     private func extractPanicMessage(from content: String) -> String {
-        if let debuggerMatch = content.range(of: "Debugger message:\\s*(.+?)\n", options: .regularExpression),
-           let range = Range(content[debuggerMatch].range(of: "Debugger message:\\s*", options: .regularExpression)!.upperBound..., in: content) {
-            let fullLine = content[range].split(separator: "\n").first ?? ""
-            return String(fullLine).trimmingCharacters(in: .whitespacesAndNewlines)
+        if let debuggerMatch = content.range(of: "Debugger message:\\s*(.+?)\n", options: .regularExpression) {
+            let matchedContent = content[debuggerMatch]
+            if let prefixRange = matchedContent.range(of: "Debugger message:\\s*", options: .regularExpression) {
+                let messageStart = prefixRange.upperBound
+                let messageContent = matchedContent[messageStart...]
+                let fullLine = messageContent.split(separator: "\n").first ?? ""
+                return String(fullLine).trimmingCharacters(in: .whitespacesAndNewlines)
+            }
         }
         return "Unknown panic reason"
     }
